@@ -1,0 +1,120 @@
+:root {
+  --paper: #f4efe6;
+  --ink: #1d1b18;
+  --muted: #7a7266;
+  --line: #d9d0c1;
+  --accent: #e4572e;
+  --ok: #2f7d5b;
+  --card: #fffdf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 1px 1px, #d9d0c1 1px, transparent 0) 0 0 / 22px 22px,
+    var(--paper);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  display: flex;
+  justify-content: center;
+  padding: 56px 16px;
+}
+
+.board {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 32px 28px 20px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+h1 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.05;
+  margin: 6px 0 8px;
+}
+
+.count { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+.add { display: flex; gap: 8px; margin-bottom: 20px; }
+
+.add input,
+.add select {
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  outline: none;
+}
+.add input { flex: 1; min-width: 0; }
+.add input:focus { border-color: var(--accent); }
+
+.add button {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.add button:hover { background: var(--ink); }
+
+.tasks { list-style: none; }
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.tasks .title { flex: 1; font-size: 14px; word-break: break-word; }
+
+.tasks li.done .title { color: var(--muted); text-decoration: line-through; }
+
+.check {
+  width: 22px; height: 22px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1;
+}
+.done .check { background: var(--ok); border-color: var(--ok); }
+
+.delete {
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.delete:hover { color: var(--accent); }
+
+.empty { color: var(--muted); font-size: 13px; justify-content: center; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.branch { background: var(--ink); color: var(--paper); padding: 3px 8px; }
