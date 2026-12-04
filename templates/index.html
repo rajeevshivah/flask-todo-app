@@ -14,14 +14,27 @@
     <header>
       <p class="eyebrow">git branch demo</p>
       <h1>Class Task Board</h1>
-      <p class="count">{{ pending }} pending · {{ tasks|length }} total</p>
+      <p class="count">{{ pending }} pending · {{ tasks|length }} shown</p>
     </header>
 
     <form class="add" action="{{ url_for('add_task') }}" method="post">
       <input type="text" name="title" placeholder="What needs to be done?" maxlength="200" required autofocus>
-      <button type="submit">Add</button>
+      <!-- NEW: priority picker -->
+      <select name="priority" aria-label="Priority">
+        {% for p in priorities %}
+        <option value="{{ p }}" {{ 'selected' if p == 'medium' }}>{{ p|capitalize }}</option>
+        {% endfor %}
+      </select>
       <button type="submit">Add</button>
     </form>
+
+    <!-- NEW: filter buttons -->
+    <nav class="filters">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if selected == 'all' }}">All</a>
+      {% for p in priorities %}
+      <a href="{{ url_for('index', priority=p) }}" class="{{ 'active' if selected == p }}">{{ p|capitalize }}</a>
+      {% endfor %}
+    </nav>
 
     <ul class="tasks">
       {% for task in tasks %}
@@ -30,17 +43,18 @@
           <button class="check" title="Mark done / undo">{{ '✓' if task.done else '' }}</button>
         </form>
         <span class="title">{{ task.title }}</span>
+        <span class="tag {{ task.priority }}">{{ task.priority }}</span>  <!-- NEW -->
         <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
           <button class="delete" title="Delete">×</button>
         </form>
       </li>
       {% else %}
-      <li class="empty">No tasks yet. Add your first one above.</li>
+      <li class="empty">No tasks here yet.</li>
       {% endfor %}
     </ul>
 
     <footer>
-      <span class="branch">branch: main</span>
+      <span class="branch">feature: priority</span>
       <span class="version">{{ version }}</span>
     </footer>
   </main>

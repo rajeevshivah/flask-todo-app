@@ -12,10 +12,13 @@
 
 body {
   min-height: 100vh;
-  background: red;
+  background:
+    radial-gradient(circle at 1px 1px, #d9d0c1 1px, transparent 0) 0 0 / 22px 22px,
+    var(--paper);
   color: var(--ink);
   font-family: "JetBrains Mono", monospace;
   display: flex;
+  justify-content: center;
   padding: 56px 16px;
 }
 
@@ -115,3 +118,28 @@ footer {
   color: var(--muted);
 }
 .branch { background: var(--ink); color: var(--paper); padding: 3px 8px; }
+
+/* ---------- NEW in feature/priority ---------- */
+.filters { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+
+.filters a {
+  font-size: 12px;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+.filters a.active { background: var(--ink); color: var(--paper); }
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border: 1.5px solid currentColor;
+}
+.tag.high   { color: #c0392b; }
+.tag.medium { color: #b7791f; }
+.tag.low    { color: #2f7d5b; }
+.done .tag  { opacity: 0.45; }
